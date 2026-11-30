@@ -8,53 +8,10 @@ return {
 			-- Two streaming passes with disjoint results (no sort, so results show immediately):
 			-- 1. hidden files that git doesn't ignore, minus .env files
 			-- 2. .env files even when gitignored
-			-- Heavy dirs are excluded explicitly because .gitignore doesn't apply outside a repo (e.g. ~).
-			local excluded_dirs = {
-				-- vcs / deps
-				".git",
-				"node_modules",
-				".venv",
-				-- python
-				"__pycache__",
-				"venv",
-				".mypy_cache",
-				".pytest_cache",
-				".ruff_cache",
-				".tox",
-				-- js / ts
-				".next",
-				".nuxt",
-				".svelte-kit",
-				".turbo",
-				".parcel-cache",
-				".angular",
-				".nx",
-				-- jvm / infra / editors
-				".gradle",
-				".terraform",
-				".idea",
-				-- home dir caches and toolchains
-				"Library",
-				"OrbStack",
-				".cache",
-				".npm",
-				".nvm",
-				".pyenv",
-				".cargo",
-				".rustup",
-				".m2",
-				".docker",
-				".Trash",
-				".local/share",
-				".zprezto",
-				".vscode/extensions",
-			}
-			local excludes = table.concat(
-				vim.tbl_map(function(dir)
-					return "--glob '!" .. dir .. "/'"
-				end, excluded_dirs),
-				" "
-			)
+			-- Heavy dirs are excluded via .telescopeignore because .gitignore doesn't apply
+			-- outside a repo (e.g. ~). rg still honours --ignore-file under --no-ignore.
+			local ignore_file = vim.fn.stdpath("config") .. "/.telescopeignore"
+			local excludes = "--ignore-file " .. vim.fn.shellescape(ignore_file)
 			local find_files = function()
 				builtin.find_files({
 					find_command = {

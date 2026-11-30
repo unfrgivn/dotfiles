@@ -1,0 +1,56 @@
+# Paths hidden from Telescope's <C-p> file search.
+# Full gitignore syntax (globs, **, !negation, leading / to anchor), passed to
+# rg via --ignore-file. Applies outside git repos (e.g. ~) and to the .env pass,
+# which otherwise skips ignore files.
+# - Entries containing a "/" only match from the directory nvim was started in.
+# - As in git, "!" can't re-include a path under an excluded dir: use "dir/*"
+#   then "!dir/keep/", not "dir/" then "!dir/keep/".
+# - A repo's own .gitignore/.ignore wins over this file, so "!" here can't
+#   un-hide something the repo ignores.
+
+# vcs / deps
+.git/
+node_modules/
+.venv/
+
+# python
+__pycache__/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+
+# js / ts
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.angular/
+.nx/
+
+# jvm / infra / editors
+.gradle/
+.terraform/
+.idea/
+
+# home dir caches and toolchains
+Library/
+OrbStack/
+.cache/
+.npm/
+.nvm/
+.pyenv/
+.cargo/
+.rustup/
+.m2/
+.docker/
+.Trash/
+.local/share/
+.zprezto/
+.vscode/extensions/
+.razr/cli/
+.razr/ai/
+.razr/ai-config/
+.razr/beam/
